@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum TicketStatus {
+  open
+  triaged
+  resolved
+}
+
+enum TicketCategory {
+  Billing
+  Technical
+  Feature_Request
+}
+
+enum TicketUrgency {
+  High
+  Medium
+  Low
+}
+
+model Ticket {
+  id            Int           @id @default(autoincrement())
+  title         String
+  description   String
+  status        TicketStatus  @default(open)
+  category      TicketCategory?
+  sentiment     Int?
+  urgency       TicketUrgency?
+  draftResponse String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  resolvedAt    DateTime?
+}
