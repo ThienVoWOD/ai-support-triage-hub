@@ -37,7 +37,12 @@ app.post("/tickets", async (req, res) => {
     },
   });
 
+  // Log ticket creation for visibility
+  console.log(`Created ticket ${ticket.id}: ${ticket.title}`);
+
   await triageQueue.add("triage", { ticketId: ticket.id });
+  console.log(`Enqueued triage job for ticket ${ticket.id}`);
+
   return res.status(201).json(ticket);
 });
 
